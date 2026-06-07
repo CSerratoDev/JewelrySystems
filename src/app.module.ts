@@ -4,7 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProductsModule } from './modules/products/products.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
 import { OrdersModule } from './modules/orders/orders.module';
-import { StripeModule } from './stripe/stripe.module';
+import { StripeModule } from './modules/stripe/stripe.module';
+import { WebhooksModule } from './modules/webhooks/webhooks.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { StripeModule } from './stripe/stripe.module';
     InventoryModule,
     OrdersModule,
     StripeModule,
+    WebhooksModule,
   ],
 })
 export class AppModule {}

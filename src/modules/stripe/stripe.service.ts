@@ -13,6 +13,14 @@ export class StripeService {
     });
   }
 
+  constructWebhookEvent(
+    payload: Buffer,
+    signature: string,
+    secret: string,
+  ): Stripe.Event {
+    return this.client.webhooks.constructEvet(payload, signature, secret);
+  }
+
   async createPaymentIntent(params: {
     amountInCents: number;  // Stripe always works in smallest currency unit
     currency: string;
